@@ -1,0 +1,21 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Signing material and secrets
+*.jks
+*.keystore
+*SIGNING_CREDENTIALS*
+*SIGNING_BACKUP*
+gradle.properties
+
+# Build outputs
+*.apk
+*.aab
+
+# Large/source documents supplied separately
+app/src/main/assets/quran/source/*.pdf
