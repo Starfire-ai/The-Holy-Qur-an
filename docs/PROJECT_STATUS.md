@@ -6,7 +6,7 @@
 - Arabic-only edition is the 608-page Yassarnal Qur’an style PDF from Alislam Digital Library. The packaged PDF was checked byte-for-byte against the recovered user-uploaded PDF (SHA-256: `f4e799baec3db8ee8b49b7e1f2b4deef30edca6b7df094cc66d7c7eb2f95e224`).
 - Continuous vertical PDF reader using a lazy vertical list, pinch zoom, and saved reading position.
 - Surah/Juz navigation entry points.
-- Home includes a Sher Ali verse card (Al-Fatihah 1:2); Settings is grouped into Personalisation, Reading & Recitation, Learning, Notifications, and App Information.
+- Home rotates a Sher Ali daily verse through Al-Fatihah; Settings is grouped into Personalisation, Reading & Recitation, Learning, Notifications, and App Information.
 - Learning includes attributed guides for Qur’anic script, basic Arabic grammar, Qaida sequence, pronunciation practice, stopping/waqf, nunation rules, Qur’anic history, Surah themes, subject study, and commentary.
 - Alislam Digital Library is prioritised for source selection. Qaida Tartil-ul-Qur’an and Talim-ul-Qur’an are primary recitation sources; supplied Q Read 2 is supplementary only.
 - Recitation contains ten named reciter slots. Users can import their own local audio files and play them offline; no audio is bundled or streamed.
