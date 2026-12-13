@@ -1,10 +1,19 @@
 package org.theholyquran.app
 import android.graphics.Bitmap
+import android.Manifest
+import android.content.Intent
+import android.content.SharedPreferences
+import android.media.MediaPlayer
+import android.media.MediaRecorder
+import android.net.Uri
 import android.graphics.pdf.PdfRenderer
 import android.os.Bundle
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,6 +40,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 private val navy=Color(0xFF102D63)
 private val blue=Color(0xFF1746A2)
+private val reciterNames=listOf("Abdul Basit Abdus Samad","Mahmoud Khalil Al-Husary","Muhammad Siddiq Al-Minshawi","Mishary Rashid Alafasy","Abdul Rahman Al-Sudais","Saud Al-Shuraim","Maher Al-Muaiqly","Saad Al-Ghamdi","Hani Ar-Rifai","Abdullah Awad Al-Juhany")
 private data class Edition(val title:String,val detail:String,val asset:String)
 private val editions=listOf(
  Edition("The Holy Qur’an — English","Arabic text and English translation · Maulawi Sher Ali","quran/source/Holy-Quran-English-Sher-Ali.pdf"),
@@ -255,8 +265,8 @@ class MainActivity:ComponentActivity(){
  Card(colors=CardDefaults.cardColors(containerColor=navy),shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth()){Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("Continue Reading",color=Color.White,fontSize=18.sp,fontWeight=FontWeight.SemiBold);Text("Resume your offline Qur’an reading.",color=Color.White.copy(alpha=.8f));Button(onClick={edition=editions[0]},colors=ButtonDefaults.buttonColors(containerColor=Color.White,contentColor=navy)){Text("Open English edition")}}}
  Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(18.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFFF0F4FB))){Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text("Daily Qur’an Verse",fontSize=16.sp,fontWeight=FontWeight.SemiBold,color=navy);Text("الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",fontSize=25.sp,color=navy,textAlign=TextAlign.End,modifier=Modifier.fillMaxWidth());Text("All praise belongs to Allah, Lord of all the worlds,",fontSize=15.sp,color=Color.DarkGray);Text("Al-Fatihah 1:2 · Maulawi Sher Ali",fontSize=12.sp,color=Color.Gray)}};SectionTitle("Available editions");editions.forEach{EditionCard(it){edition=it}};SectionTitle("Your study");Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){QuickCard("Learning"){tab=3};QuickCard("Recitation"){tab=2};QuickCard("Library"){tab=4}}}
  1->{SectionTitle("Qur’an");QuranBrowse{page->readerTargetPage=page;edition=editions[0]};Spacer(Modifier.height(12.dp));SectionTitle("Available editions");editions.forEach{EditionCard(it){readerTargetPage=-1;edition=it}}}
- 2->{SectionTitle("Recitation");Text("Recitation audio and listening features are scheduled for a later update.",color=Color.Gray);Spacer(Modifier.height(8.dp));Text("No audio is downloaded, streamed or played in this version.",fontSize=13.sp,color=Color.Gray)}
- 3->{SectionTitle("Learning");categories.forEach{(name,topics)->Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Column(Modifier.padding(16.dp)){Text(name,fontWeight=FontWeight.SemiBold,fontSize=17.sp,color=navy);Spacer(Modifier.height(8.dp));if(name=="Quran Reading"){Button(onClick={edition=editions[0]},colors=ButtonDefaults.buttonColors(containerColor=navy)){Text("Open Qur’an Reader")};Spacer(Modifier.height(4.dp))};topics.forEach{t->TextButton(onClick={detail=t}){Text(t,Modifier.fillMaxWidth())}}}}}}
+ 2->{RecitationPage(prefs)}
+ 3->{SectionTitle("Learning");categories.forEach{(name,topics)->Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Column(Modifier.padding(16.dp)){Text(name,fontWeight=FontWeight.SemiBold,fontSize=17.sp,color=navy);Spacer(Modifier.height(8.dp));if(name=="Quran Reading"){Button(onClick={edition=editions[0]},colors=ButtonDefaults.buttonColors(containerColor=navy)){Text("Open Qur’an Reader")};Spacer(Modifier.height(8.dp));AssessmentRecorder(prefs)};topics.forEach{t->TextButton(onClick={detail=t}){Text(t,Modifier.fillMaxWidth())}}}}}}
  4->{SectionTitle("Library");SectionTitle("Saved Topics");if(saved.isEmpty())Text("No saved topics yet.",color=Color.Gray)else saved.sorted().forEach{TextButton(onClick={detail=it}){Text(it)}}
  SectionTitle("Notes");OutlinedTextField(value=note,onValueChange={note=it;prefs.edit().putString("note",it).apply()},modifier=Modifier.fillMaxWidth().heightIn(min=130.dp),label={Text("Personal notes")},placeholder={Text("Write and keep notes on this device…")})
  SectionTitle("Source Books");Text("24 source PDFs recovered from your supplied archives. The three Qur’an reading editions are packaged as full PDFs; other books inform concise, attributed offline study guides and are listed with their current status.",fontSize=12.sp,color=Color.Gray);sourceBooks.forEach{b->Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Text(b.title,fontWeight=FontWeight.SemiBold,color=navy);Text("${b.pages} pages · ${b.status}",fontSize=12.sp,color=Color.Gray)}}};SectionTitle("Online references researched");Text("Official Alislam digital resources and reference catalogues checked during this build. The app remains offline; this list records sources, not live links or a claim that every online book has been copied into the app.",fontSize=12.sp,color=Color.Gray);onlineReferences.forEach{ref->Card(Modifier.fillMaxWidth()){Text(ref,Modifier.padding(12.dp),fontSize=13.sp,color=navy)}}
@@ -375,4 +385,89 @@ class MainActivity:ComponentActivity(){
    contentScale=androidx.compose.ui.layout.ContentScale.FillWidth
   )
  }else Box(Modifier.fillMaxWidth().height(240.dp),contentAlignment=Alignment.Center){CircularProgressIndicator()}
+}
+
+@Composable private fun RecitationPage(prefs:SharedPreferences){
+ val ctx=LocalContext.current
+ var target by remember{mutableStateOf(reciterNames.first())}
+ var saved by remember{mutableStateOf(reciterNames.associateWith{prefs.getString("reciter_audio_$it",null)})}
+ var player by remember{mutableStateOf<MediaPlayer?>(null)}
+ var playing by remember{mutableStateOf<String?>(null)}
+ val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+  if(uri!=null){
+   runCatching{ctx.contentResolver.takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION)}
+   prefs.edit().putString("reciter_audio_$target",uri.toString()).apply()
+   saved=saved+(target to uri.toString())
+  }
+ }
+ DisposableEffect(Unit){onDispose{player?.release()}}
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  Text("Recitation",fontSize=25.sp,fontWeight=FontWeight.Bold,color=navy)
+  Text("Choose a reciter and add an audio file stored on this device. THE HOLY QUR’AN does not stream or download recitations.",fontSize=13.sp,color=Color.Gray)
+  reciterNames.forEach{name->
+   val uri=saved[name]
+   Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(14.dp)){
+    Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+     Text(name,fontWeight=FontWeight.SemiBold,color=navy)
+     Text(if(uri==null)"No local audio file added" else "Audio file saved on this device",fontSize=12.sp,color=Color.Gray)
+     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      OutlinedButton(onClick={target=name;picker.launch(arrayOf("audio/*"))}){Text(if(uri==null)"Add audio" else "Replace audio")}
+      if(uri!=null) Button(onClick={
+       if(playing==name){player?.pause();playing=null}
+       else{
+        player?.release()
+        val next=MediaPlayer()
+        player=next
+        runCatching{
+         next.setDataSource(ctx,Uri.parse(uri))
+         next.setOnPreparedListener{it.start();playing=name}
+         next.setOnCompletionListener{playing=null}
+         next.setOnErrorListener{_,_,_->playing=null;true}
+         next.prepareAsync()
+        }.onFailure{playing=null}
+       }
+      }){Text(if(playing==name)"Pause" else "Play")}
+     }
+    }
+   }
+  }
+ }
+}
+
+@Composable private fun AssessmentRecorder(prefs:SharedPreferences){
+ val ctx=LocalContext.current
+ var recorder by remember{mutableStateOf<MediaRecorder?>(null)}
+ var reviewPlayer by remember{mutableStateOf<MediaPlayer?>(null)}
+ var recording by remember{mutableStateOf(false)}
+ var path by remember{mutableStateOf(prefs.getString("assessment_last_file",null))}
+ var notes by remember{mutableStateOf(prefs.getString("assessment_notes","")?: "")}
+ var error by remember{mutableStateOf<String?>(null)}
+ val begin:()->Unit={
+  val file=File(ctx.filesDir,"quran_recitation_"+System.currentTimeMillis()+".m4a")
+  val r=if(Build.VERSION.SDK_INT>=31)MediaRecorder(ctx) else MediaRecorder()
+  try{
+   r.setAudioSource(MediaRecorder.AudioSource.MIC)
+   r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+   r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+   r.setOutputFile(file.absolutePath)
+   r.prepare();r.start();recorder=r;path=file.absolutePath;recording=true;error=null
+  }catch(e:Exception){r.release();error=e.message?: "Recording could not start."}
+ }
+ val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(granted)begin() else error="Microphone permission is needed to record a recitation."}
+ DisposableEffect(Unit){onDispose{if(recording)runCatching{recorder?.stop()};recorder?.release();reviewPlayer?.release()}}
+ Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){
+  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(9.dp)){
+   Text("Qur’an Reading Assessment",fontWeight=FontWeight.SemiBold,color=navy,fontSize=16.sp)
+   Text("Record a recitation and review it on this device. The recording is stored locally and is not uploaded.",fontSize=12.sp,color=Color.Gray)
+   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    Button(onClick={if(recording){runCatching{recorder?.stop()};recorder?.release();recorder=null;recording=false;path?.let{prefs.edit().putString("assessment_last_file",it).apply()}}else{if(ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED)begin() else permission.launch(Manifest.permission.RECORD_AUDIO)}},colors=ButtonDefaults.buttonColors(containerColor=if(recording)Color(0xFF9D2424)else navy)){Text(if(recording)"Stop recording" else "Start recording")}
+    if(!recording&&path!=null) OutlinedButton(onClick={runCatching{reviewPlayer?.release();reviewPlayer=MediaPlayer().apply{setDataSource(path);setOnCompletionListener{it.release();reviewPlayer=null};prepare();start()}}.onFailure{error=it.message}}){Text("Play review")}
+   }
+   if(recording)Text("Recording in progress",color=Color(0xFF9D2424),fontWeight=FontWeight.SemiBold)
+   if(path!=null)Text("A local recording is saved for review.",fontSize=12.sp,color=Color.Gray)
+   OutlinedTextField(value=notes,onValueChange={notes=it;prefs.edit().putString("assessment_notes",it).apply()},modifier=Modifier.fillMaxWidth(),label={Text("Review notes")},placeholder={Text("Write corrections or feedback after listening…")},minLines=2)
+   Text("Automatic live mistake detection and red word-highlighting are not yet available offline. Review the recording manually or with a teacher; no score or correction is generated.",fontSize=12.sp,color=Color(0xFF9D2424))
+   if(error!=null)Text(error!!,fontSize=12.sp,color=MaterialTheme.colorScheme.error)
+  }
+ }
 }
