@@ -6,12 +6,14 @@
 - Arabic-only edition is the 608-page Yassarnal Qur’an style PDF from Alislam Digital Library. The packaged PDF was checked byte-for-byte against the recovered user-uploaded PDF (SHA-256: `f4e799baec3db8ee8b49b7e1f2b4deef30edca6b7df094cc66d7c7eb2f95e224`).
 - Continuous vertical PDF reader using a lazy vertical list, pinch zoom, and saved reading position.
 - Surah/Juz navigation entry points.
-- Home includes a Sher Ali verse card (Al-Fatihah 1:2) and Settings is grouped into Personalisation, Reading & Recitation, Learning, Notifications, and App Information.
+- Home includes a Sher Ali verse card (Al-Fatihah 1:2); Settings is grouped into Personalisation, Reading & Recitation, Learning, Notifications, and App Information.
 - Learning includes attributed guides for Qur’anic script, basic Arabic grammar, Qaida sequence, pronunciation practice, stopping/waqf, nunation rules, Qur’anic history, Surah themes, subject study, and commentary.
-- Alislam Digital Library is prioritised for source selection. Qaida Tartil-ul-Qur’an and Talim-ul-Qur’an are primary recitation sources; the supplied Q Read 2 material is supplementary only.
+- Alislam Digital Library is prioritised for source selection. Qaida Tartil-ul-Qur’an and Talim-ul-Qur’an are primary recitation sources; supplied Q Read 2 is supplementary only.
+- Recitation contains ten named reciter slots. Users can import their own local audio files and play them offline; no audio is bundled or streamed.
+- Qur’an Reading includes local microphone recording, playback review and on-device review notes. Recordings remain in the app’s private local storage.
 - Library Source Books index records the 24 recovered user-supplied PDFs and indicates which are not packaged as full books.
 - Selected official Alislam sources are recorded in the in-app reference register.
-- No Android INTERNET permission in the manifest; release APK signature verifies.
+- No Android INTERNET permission in the manifest. RECORD_AUDIO is requested only for local recitation recording. Release APK signature verifies.
 
 ## Source recovery and online research
 - 24 PDFs recovered from the supplied `Quran essentials.zip` and `Mm.zip` archives.
@@ -24,13 +26,14 @@
 
 ## Not yet complete
 - Full OCR and verification of all scanned source books, followed by further source-based lesson integration.
-- Recitation audio catalogue and offline playback assets; no audio is included in v1.4.2.
-- Recording-based reading assessment with live mistake detection and correction review; this is not implemented yet.
+- User-supplied recitation audio files must be imported into the ten reciter slots.
+- Live on-device recitation mistake detection and red word-highlighting are not implemented. Current assessment supports recording, playback and manual review only.
 - Physical-device runtime and performance testing; no Galaxy A06 test has been performed.
 
 ## Content and privacy constraints
 - The Android app must remain independently usable offline.
 - No accounts, network calls, telemetry, cloud sync, or remote services in the app.
+- Recordings, notes and imported audio references remain on the device.
 - Supabase is not a runtime requirement for reading or learning.
 - Do not upload signing credentials, private keys, user recordings, or private reading history.
 - The selected Sher Ali translation and its footnotes must remain unchanged.
