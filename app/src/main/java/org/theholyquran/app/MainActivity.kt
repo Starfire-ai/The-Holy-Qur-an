@@ -33,6 +33,7 @@ private val blue=Color(0xFF1746A2)
 private data class Edition(val title:String,val detail:String,val asset:String)
 private val editions=listOf(
  Edition("The Holy Qur’an — English","Arabic text and English translation · Maulawi Sher Ali","quran/source/Holy-Quran-English-Sher-Ali.pdf"),
+ Edition("The Holy Qur’an — Arabic Only","Arabic text · Yassarnal Qur’an style · 608 pages","quran/source/Holy-Quran-Arabic-Only.pdf"),
  Edition("Kur’aan Kronkron No — Asante Twi","Arabek Atwerɛnsɛm ne Asante Nkyerɛaseɛ · Yusuf Ahmad Edusei","quran/source/Holy-Quran-Asante-Twi.pdf"))
 private data class SurahEntry(val number:Int,val name:String,val printedPage:Int)
 private val surahs = """Al-Fatihah|1
@@ -153,10 +154,22 @@ private val juzPages = listOf(1,29,56,84,111,138,165,194,222,249,275,306,335,365
 
 private data class Lesson(val source:String,val reference:String,val guide:String)
 private data class SourceBook(val title:String,val pages:Int,val status:String)
+private val onlineReferences=listOf(
+ "Alislam Digital Library — The Holy Qur’an, Arabic Only (Yassarnal Qur’an style; 608 pages)",
+ "Alislam Digital Library — The Holy Qur’an, Arabic text and English translation by Maulawi Sher Ali",
+ "Alislam Digital Library — The Holy Qur’an with Five Volume Commentary (Volumes 1–5)",
+ "Alislam Digital Library — Qā‘idah Yassarnal-Qur’an",
+ "Alislam Digital Library — Introduction to Qur’anic Script",
+ "Alislam Digital Library — Dictionary of the Holy Qur’an",
+ "Alislam Digital Library — Message of the Holy Qur’an",
+ "Alislam Digital Library — Essence of the Holy Qur’an",
+ "Alislam Quran Search — Arabic text, chapter/verse selection and search documentation",
+ "Alislam Multimedia — Tilawat Holy Qur’an audio/video archive"
+)
 private val sourceBooks=listOf(
  SourceBook("Dictionary of the Holy Qur’an",880,"Text extracted; verification pending"),SourceBook("English Qaida: Tarteel-ul-Qur’an",128,"Scanned; OCR required"),SourceBook("Essence of Islam, Volume I",543,"Text extracted; distinct from Essence of the Holy Qur’an"),SourceBook("Essence of the Holy Qur’an",190,"Text extracted; verification pending"),
  SourceBook("Five-Volume Commentary, Volume 1",817,"Text extracted; verification pending"),SourceBook("Five-Volume Commentary, Volume 2",782,"Text extracted; verification pending"),SourceBook("Five-Volume Commentary, Volume 3",729,"Text extracted; verification pending"),SourceBook("Five-Volume Commentary, Volume 4",999,"Text extracted; verification pending"),SourceBook("Five-Volume Commentary, Volume 5",718,"Text extracted; verification pending"),
- SourceBook("Holy Qur’an Arabic",608,"PDF recovered; indexing pending"),SourceBook("Holy Qur’an Asante",749,"PDF recovered; indexing pending"),SourceBook("Holy Qur’an English",1028,"PDF recovered; indexing pending"),SourceBook("Holy Qur’an English by Muhammad Zafrulla Khan",732,"Alternative translation; not selected Sher Ali edition"),
+ SourceBook("Holy Qur’an Arabic — Arabic Only",608,"Packaged offline · Yassarnal Qur’an style · Alislam Digital Library copy verified byte-for-byte against supplied PDF"),SourceBook("Holy Qur’an Asante",749,"PDF recovered; indexing pending"),SourceBook("Holy Qur’an English",1028,"PDF recovered; indexing pending"),SourceBook("Holy Qur’an English by Muhammad Zafrulla Khan",732,"Alternative translation; not selected Sher Ali edition"),
  SourceBook("Introduction to the Study of the Holy Qur’an",346,"Text extracted; verification pending"),SourceBook("Introduction to Qur’anic Script",178,"Academic source; indexing pending"),SourceBook("The Light of the Holy Qur’an (Nurul-Qur’an) I & II",208,"Text extracted; verification pending"),SourceBook("Message of the Holy Qur’an",622,"Text extracted; verification pending"),SourceBook("Q Read: Understanding Tajweed, Book 2",52,"Text extracted; verification pending"),SourceBook("Split-Word Urdu-English Qur’an",363,"PDF recovered; indexing pending"),SourceBook("Tajweed Rules of the Qur’an Kareema",317,"Reference extraction requires verification"),SourceBook("Tajweed Rules of the Qur’an, Part 3",131,"Reference extraction requires verification"),SourceBook("Talim-ul-Qur’an",278,"Scanned; OCR required"),SourceBook("Qā‘idah Yassarnal-Qur’an, English 2025",112,"Text extracted; verification pending"),SourceBook("Ajrumiyyah: Arabic Language Instruction",37,"Text extracted; verification pending"))
 private val lessons=mapOf(
 "Qur’anic Arabic Vocabulary" to Lesson("Dictionary of the Holy Qur’an — Malik Ghulam Farid","Alphabetical entries; Qur’anic references and explanations","Look up the headword or root, compare its explanation with cited verses, and read each verse in context."),
@@ -221,7 +234,7 @@ class MainActivity:ComponentActivity(){
  3->{SectionTitle("Learning");categories.forEach{(name,topics)->Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Column(Modifier.padding(16.dp)){Text(name,fontWeight=FontWeight.SemiBold,fontSize=17.sp,color=navy);Spacer(Modifier.height(8.dp));if(name=="Quran Reading"){Button(onClick={edition=editions[0]},colors=ButtonDefaults.buttonColors(containerColor=navy)){Text("Open Qur’an Reader")};Spacer(Modifier.height(4.dp))};topics.forEach{t->TextButton(onClick={detail=t}){Text(t,Modifier.fillMaxWidth())}}}}}}
  4->{SectionTitle("Library");SectionTitle("Saved Topics");if(saved.isEmpty())Text("No saved topics yet.",color=Color.Gray)else saved.sorted().forEach{TextButton(onClick={detail=it}){Text(it)}}
  SectionTitle("Notes");OutlinedTextField(value=note,onValueChange={note=it;prefs.edit().putString("note",it).apply()},modifier=Modifier.fillMaxWidth().heightIn(min=130.dp),label={Text("Personal notes")},placeholder={Text("Write and keep notes on this device…")})
- SectionTitle("Source Books");Text("24 PDFs recovered from your supplied archives. Status below distinguishes extracted text from material still awaiting OCR or indexing.",fontSize=12.sp,color=Color.Gray);sourceBooks.forEach{b->Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Text(b.title,fontWeight=FontWeight.SemiBold,color=navy);Text("${b.pages} pages · ${b.status}",fontSize=12.sp,color=Color.Gray)}}}
+ SectionTitle("Source Books");Text("24 PDFs recovered from your supplied archives. Status below distinguishes packaged books from text awaiting OCR or verification.",fontSize=12.sp,color=Color.Gray);sourceBooks.forEach{b->Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Text(b.title,fontWeight=FontWeight.SemiBold,color=navy);Text("${b.pages} pages · ${b.status}",fontSize=12.sp,color=Color.Gray)}}};SectionTitle("Online references researched");Text("Official Alislam digital resources and reference catalogues checked during this build. The app remains offline; this list records sources, not live links or a claim that every online book has been copied into the app.",fontSize=12.sp,color=Color.Gray);onlineReferences.forEach{ref->Card(Modifier.fillMaxWidth()){Text(ref,Modifier.padding(12.dp),fontSize=13.sp,color=navy)}}
  SectionTitle("Downloads");Text("No additional audio or study downloads are installed.",color=Color.Gray)}
  }
  }}
