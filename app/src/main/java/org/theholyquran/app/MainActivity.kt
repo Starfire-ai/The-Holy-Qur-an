@@ -38,9 +38,19 @@ import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.LocalDate
 private val navy=Color(0xFF102D63)
 private val blue=Color(0xFF1746A2)
 private val reciterNames=listOf("Abdul Basit Abdus Samad","Mahmoud Khalil Al-Husary","Muhammad Siddiq Al-Minshawi","Mishary Rashid Alafasy","Abdul Rahman Al-Sudais","Saud Al-Shuraim","Maher Al-Muaiqly","Saad Al-Ghamdi","Hani Ar-Rifai","Abdullah Awad Al-Juhany")
+private data class DailyVerse(val arabic:String,val translation:String,val reference:String)
+private val dailyVerses=listOf(
+ DailyVerse("الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","All praise belongs to Allah, Lord of all the worlds,","Al-Fatihah 1:2"),
+ DailyVerse("الرَّحْمَٰنِ الرَّحِيمِ","The Gracious, the Merciful,","Al-Fatihah 1:3"),
+ DailyVerse("مَالِكِ يَوْمِ الدِّينِ","Master of the Day of Judgment.","Al-Fatihah 1:4"),
+ DailyVerse("إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Thee alone do we worship and Thee alone do we implore for help.","Al-Fatihah 1:5"),
+ DailyVerse("اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","Guide us in the right path-","Al-Fatihah 1:6"),
+ DailyVerse("صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","The path of those on whom Thou hast bestowed Thy blessings, those who have not incurred Thy displeasure, and those who have not gone astray.","Al-Fatihah 1:7")
+)
 private data class Edition(val title:String,val detail:String,val asset:String)
 private val editions=listOf(
  Edition("The Holy Qur’an — English","Arabic text and English translation · Maulawi Sher Ali","quran/source/Holy-Quran-English-Sher-Ali.pdf"),
@@ -261,9 +271,9 @@ class MainActivity:ComponentActivity(){
  bottomBar={NavigationBar(containerColor=Color.White){listOf("Home","Quran","Recitation","Learning","Library").forEachIndexed{i,n->NavigationBarItem(selected=tab==i,onClick={tab=i},icon={Icon(listOf(Icons.Default.Home,Icons.Default.MenuBook,Icons.Default.Headphones,Icons.Default.School,Icons.Default.CollectionsBookmark)[i],n)},label={Text(n)})}}}
  ){pad->Column(Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(horizontal=18.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
  when(tab){
- 0->{Text("Assalamu Alaikum",fontSize=14.sp,color=Color.Gray);Text("The Holy Qur’an",fontSize=29.sp,fontWeight=FontWeight.Bold,color=navy)
+ 0->{val verse=dailyVerses[(LocalDate.now().dayOfYear-1)%dailyVerses.size];Text("Assalamu Alaikum",fontSize=14.sp,color=Color.Gray);Text("The Holy Qur’an",fontSize=29.sp,fontWeight=FontWeight.Bold,color=navy)
  Card(colors=CardDefaults.cardColors(containerColor=navy),shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth()){Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("Continue Reading",color=Color.White,fontSize=18.sp,fontWeight=FontWeight.SemiBold);Text("Resume your offline Qur’an reading.",color=Color.White.copy(alpha=.8f));Button(onClick={edition=editions[0]},colors=ButtonDefaults.buttonColors(containerColor=Color.White,contentColor=navy)){Text("Open English edition")}}}
- Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(18.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFFF0F4FB))){Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text("Daily Qur’an Verse",fontSize=16.sp,fontWeight=FontWeight.SemiBold,color=navy);Text("الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",fontSize=25.sp,color=navy,textAlign=TextAlign.End,modifier=Modifier.fillMaxWidth());Text("All praise belongs to Allah, Lord of all the worlds,",fontSize=15.sp,color=Color.DarkGray);Text("Al-Fatihah 1:2 · Maulawi Sher Ali",fontSize=12.sp,color=Color.Gray)}};SectionTitle("Available editions");editions.forEach{EditionCard(it){edition=it}};SectionTitle("Your study");Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){QuickCard("Learning"){tab=3};QuickCard("Recitation"){tab=2};QuickCard("Library"){tab=4}}}
+ Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(18.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFFF0F4FB))){Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text("Daily Qur’an Verse",fontSize=16.sp,fontWeight=FontWeight.SemiBold,color=navy);Text(verse.arabic,fontSize=25.sp,color=navy,textAlign=TextAlign.End,modifier=Modifier.fillMaxWidth());Text(verse.translation,fontSize=15.sp,color=Color.DarkGray);Text("${verse.reference} · Maulawi Sher Ali",fontSize=12.sp,color=Color.Gray)}};SectionTitle("Available editions");editions.forEach{EditionCard(it){edition=it}};SectionTitle("Your study");Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){QuickCard("Learning"){tab=3};QuickCard("Recitation"){tab=2};QuickCard("Library"){tab=4}}}
  1->{SectionTitle("Qur’an");QuranBrowse{page->readerTargetPage=page;edition=editions[0]};Spacer(Modifier.height(12.dp));SectionTitle("Available editions");editions.forEach{EditionCard(it){readerTargetPage=-1;edition=it}}}
  2->{RecitationPage(prefs)}
  3->{SectionTitle("Learning");categories.forEach{(name,topics)->Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Column(Modifier.padding(16.dp)){Text(name,fontWeight=FontWeight.SemiBold,fontSize=17.sp,color=navy);Spacer(Modifier.height(8.dp));if(name=="Quran Reading"){Button(onClick={edition=editions[0]},colors=ButtonDefaults.buttonColors(containerColor=navy)){Text("Open Qur’an Reader")};Spacer(Modifier.height(8.dp));AssessmentRecorder(prefs)};topics.forEach{t->TextButton(onClick={detail=t}){Text(t,Modifier.fillMaxWidth())}}}}}}
