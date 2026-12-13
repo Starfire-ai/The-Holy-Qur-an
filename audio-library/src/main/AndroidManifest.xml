@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <permission android:name="org.theholyquran.audiolibrary.permission.READ_LIBRARY" android:protectionLevel="signature" />
+ <application android:allowBackup="false" android:label="THE HOLY QUR’AN Audio Library" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <provider android:name=".AudioLibraryProvider" android:authorities="org.theholyquran.audiolibrary" android:exported="true" android:readPermission="org.theholyquran.audiolibrary.permission.READ_LIBRARY" />
+  <activity android:name=".LibraryInfoActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+ </application>
+</manifest>
