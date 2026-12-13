@@ -19,3 +19,8 @@ gradle.properties
 
 # Large/source documents supplied separately
 app/src/main/assets/quran/source/*.pdf
+
+# Large offline recitation binaries are carried in the release companion APK
+audio-library/src/main/assets/audio/*.m4a
+audio-library/src/main/assets/audio/*.mp3
+audio-library/src/main/assets/audio/qari-catalog-fragment.json
