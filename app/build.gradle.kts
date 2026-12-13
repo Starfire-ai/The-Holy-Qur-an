@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id(
 android {
     namespace = "org.theholyquran.app"
     compileSdk = 35
-    defaultConfig { applicationId = "org.theholyquran.app"; minSdk = 26; targetSdk = 35; versionCode = 15; versionName = "1.3.2" }
+    defaultConfig { applicationId = "org.theholyquran.app"; minSdk = 26; targetSdk = 35; versionCode = 16; versionName = "1.4.0" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     signingConfigs {
