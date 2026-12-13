@@ -9,7 +9,7 @@ Native Android application for offline Qur’an reading and study.
 - Kotlin + Jetpack Compose
 - Continuous vertical PDF reading, pinch zoom, lazy page rendering and saved reading position
 - Offline English Sher Ali, Arabic-only (Yassarnal Qur’an style), and Asante Twi editions are included as local build assets
-- Home includes a Sher Ali verse card; Settings is grouped into the requested sections
+- Home rotates a Sher Ali daily verse through Al-Fatihah; Settings is grouped into the requested sections
 - Learning includes concise, attributed offline guides based on Alislam Digital Library books and supplied source materials
 - Recitation has ten reciter slots for user-imported local audio; no audio is streamed or bundled
 - Qur’an Reading includes local recording, playback review and private on-device notes
