@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id(
 android {
     namespace = "org.theholyquran.app"
     compileSdk = 35
-    defaultConfig { applicationId = "org.theholyquran.app"; minSdk = 26; targetSdk = 35; versionCode = 24; versionName = "1.4.8" }
+    defaultConfig { applicationId = "org.theholyquran.app"; minSdk = 26; targetSdk = 35; versionCode = 26; versionName = "1.6.0" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     signingConfigs {
@@ -19,7 +19,6 @@ android {
             isMinifyEnabled = false
         }
     }
-    androidResources { noCompress += "m4a" }
     buildFeatures { compose = true }
 }
 dependencies {
