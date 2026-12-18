@@ -60,6 +60,41 @@ The dictionary lesson teaches users to inspect roots, forms, contextual senses a
 
 The two new lessons summarize the commentary’s explanations and are explicitly attributed to it. They must not be presented as the literal translation of the Qur’an.
 
+## Verified source D: Essence of the Holy Qur’an
+
+- Author: Malik Ghulam Farid.
+- Publisher: Islam International Publications Limited.
+- Edition inspected: 2021.
+- Official source: https://files.alislam.cloud/pdf/Essence-of-the-Holy-Quran.pdf
+- PDF length: 190 pages.
+
+### Inspected sections and app lesson mapping
+
+| Book section | Printed page range | App lesson | Content basis |
+|---|---:|---|---|
+| Preface | ix–xi | Reading a Surah Summary | The author explains the purpose and structure of the book’s Surah-by-Surah summaries for readers who may not read Arabic. |
+| Al-Fatihah | 1–3 | Al-Fatihah: Names and Central Themes | Names of the Surah, their significance, and the relationship between Al-Fatihah’s prayer for guidance and Al-Baqarah. |
+
+The work is an overview of each Surah’s themes and historical context. It is supplementary study material, not a replacement for the Qur’an or a full commentary.
+
+## Verified source E: The Light of the Holy Qur’an (Nurul-Qur’an), Numbers I & II
+
+- Author: Hazrat Mirza Ghulam Ahmad, the Promised Messiah and Mahdi.
+- English translators: Saeed-ur-Rahman and A.M. Raja.
+- Publisher: Islam International Publications Limited.
+- First English translation of both numbers: 2022.
+- Official source: https://files.alislam.cloud/pdf/Light-of-Holy-Quran.pdf
+- PDF length: 208 pages.
+
+### Inspected sections and app lesson mapping
+
+| Book section | Printed page range | App lesson | Content basis |
+|---|---:|---|---|
+| Foreword | xvii–xviii | Source context for Nurul-Qur’an | The publisher explains the original periodical’s purpose and the author’s approach to grounding arguments in the Qur’an. This is recorded as context in the source register, not a separate lesson yet. |
+| Number I, “The First Proof” | 15–18 | The Qur’an’s Claim and Its Proofs | The author begins from the Qur’an’s claim of divine origin and the prophethood of Muhammad (sa), then frames an argument about the need for evidence and comparison with other scriptures. The app labels this as the author’s theological argument. |
+
+The publisher’s note distinguishes the author’s words, translator-added clarifications in square brackets, and publisher footnotes. That distinction must be preserved in any future content derived from this work.
+
 ## Current verified integration
 
 The app's `LearningCatalog.kt` now contains eight source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
@@ -68,6 +103,7 @@ Latest commits:
 - Source-derived Qur’an study lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/d50c587b29b51774079ccfe019b4b61e226d9f0f
 - Qur’anic Arabic dictionary lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/c7552e261c6b489b4b29d8d7283d44be4292b14c
 - Al-Fatihah commentary lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/fd96029f1a54c75014c7267cfed63b59e0142c0f
+- Surah-summary and Nurul-Qur’an lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/b333f1443cac469267e56cab982888a3aa158a35
 
 ## Not yet verified
 
