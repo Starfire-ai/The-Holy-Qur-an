@@ -6,6 +6,7 @@
 - Added 22 concise, source-attributed study guides based on inspected Alislam publications.
 - New material includes Arabic roots and verb forms, prepositions, tanwin, silent letters, Qur’anic recitation through Arabic syllables, Al-Fatihah, Surah Maryam, commentary methods, Qur’anic preservation and arrangement, and using subject indexes to locate related verses.
 - Added page references and explicit attribution so that Qur’an text, translation, commentary and editorial explanation remain distinct.
+- Added a manual recitation-review checklist based on the verified Qa‘idah pages covering letter sounds, tanwin, silent letters, and correct Arabic syllables and accent. Checklist marks are stored locally and reset when a new recording begins.
 - Corrected Learning category wiring so each catalogue entry is reachable from the app.
 
 ## Reading editions and recitation
