@@ -167,9 +167,44 @@ The Qa‘idah explicitly describes its lesson notes as a teacher’s guide and r
 
 Only the introduction was inspected for this lesson. The book’s later exercises and detailed articulation rules have not been extracted in this pass.
 
+## Verified source J: Message of the Holy Quran
+
+- Compiler and editor: Syed Tanwir Mujtaba.
+- Publisher: Alislam Digital Library.
+- Official source: https://new.alislam.org/library/books/message-of-holy-quran
+- Length: 622 pages.
+
+### Inspected sections and app lesson mapping
+
+| Book section | Printed page | App lesson | Content basis |
+|---|---:|---|---|
+| Subject index, “Justice” | 304 | Message of the Holy Qur’an: Justice and Fair Dealing | The index groups references about fair judgment, reconciliation, justice despite hostility, pardon and fair measures. It points readers to Qur’anic passages including 5:43, 49:10, 5:9, 6:152 and 6:153. |
+
+The work is a topical reference/index. Its excerpts are a finding aid; users must return to the Qur’an and read the complete cited passages in context.
+
+## Verified source K: Five Volume Commentary, Volumes 4 and 5
+
+- Authoring basis: commentary of Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (Khalifatul Masih II), with editorial compilation as described in the series prefaces.
+- Publisher: Islam International Publications Limited.
+- Edition inspected: 2018.
+- Official sources:
+  - Volume 4: https://new.alislam.org/library/books/quran-english-five-volume-4
+  - Volume 5: https://new.alislam.org/library/books/quran-english-five-volume-5
+- Source-register page counts: Volume 4, 999 pages; Volume 5, 718 pages.
+
+### Inspected sections and app lesson mapping
+
+| Book section | Printed page range | App lesson | Content basis |
+|---|---:|---|---|
+| Volume 4 title/contents | Front matter | No new verse lesson | Confirms that Volume 4 covers Surah Maryam (19) through Surah Al-Jathiyah (45). |
+| Volume 5 title/contents | Front matter | No new verse lesson | Confirms that Volume 5 covers Surah Al-Ahqaf (46) through Surah An-Nas (114). |
+| Volume 5, Subject Index | 612–633 | Tracing Qur’anic Themes with the Commentary Index | The index gives topic headings, volume numbers, Qur’anic chapter and verse references, and commentary page numbers. Its Abraham entries demonstrate cross-volume navigation. |
+
+Only the title, contents and selected index pages of Volumes 4 and 5 were inspected in this pass. No claim is made that their full commentary text has been extracted.
+
 ## Current verified integration
 
-The app's `LearningCatalog.kt` now contains nineteen source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
+The app's `LearningCatalog.kt` now contains twenty-one source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
 
 Latest commits:
 - Source-derived Qur’an study lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/d50c587b29b51774079ccfe019b4b61e226d9f0f
@@ -178,6 +213,7 @@ Latest commits:
 - Surah-summary and Nurul-Qur’an lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/b333f1443cac469267e56cab982888a3aa158a35
 - Commentary method and Al-e-‘Imran lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/a1881e0911499b82a96d5d9a78e78b77f8a44428
 - Arabic grammar and Qaida lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/a163118aca10b5063b45fd00d10d19f98747c2e0
+- Message of the Holy Qur’an and commentary-index lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/d3102731ba8658ba8816bf56bdd43e58441dd279
 
 ## Not yet verified
 
