@@ -41,13 +41,33 @@ These are original concise learning summaries, not reproductions of the book. Pa
 
 The dictionary lesson teaches users to inspect roots, forms, contextual senses and verse occurrences rather than relying on a single English gloss.
 
+## Verified source C: The Holy Quran with English Translation and Commentary, Volume 1
+
+- Commentary author: Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (Khalifatul Masih II); publisher's note explains the editorial basis and compilation.
+- Publisher: Islam International Publications Limited.
+- Edition inspected: 2018.
+- Official source: https://files.alislam.cloud/pdf/Five-Volume-Commentary-Vol-1.pdf
+- PDF length reported by the source: 817 pages.
+- Volume coverage: Al-Fatihah and Al-Baqarah.
+
+### Inspected sections and app lesson mapping
+
+| Book section | Printed page range | App lesson | Content basis |
+|---|---:|---|---|
+| Chapter 1: Al-Fatihah — names and significance; subject matter; relation to the rest of the Qur’an | 1–4 | Al-Fatihah: An Introduction to the Qur’an | The commentary explains the chapter’s names, its role as prayer and opening, and its summary of major Qur’anic themes. |
+| Bismillah commentary | 6–9 | Bismillah: Beginning in the Name of Allah | The commentary’s explanation of approaching Qur’anic study with pure motives and seeking God’s help, alongside its arguments about the formula’s place in Qur’anic structure. |
+| Connection with Al-Fatihah (Al-Baqarah introduction) | 29 onward | Arrangement of Surahs and Verses (cross-reference) | The commentary links Al-Baqarah’s opening with Al-Fatihah’s prayer for guidance. This cross-reference supports, but does not replace, the lesson sourced to the Introduction to the Study of the Holy Quran. |
+
+The two new lessons summarize the commentary’s explanations and are explicitly attributed to it. They must not be presented as the literal translation of the Qur’an.
+
 ## Current verified integration
 
-The app's `LearningCatalog.kt` now contains six source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
+The app's `LearningCatalog.kt` now contains eight source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
 
 Latest commits:
 - Source-derived Qur’an study lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/d50c587b29b51774079ccfe019b4b61e226d9f0f
 - Qur’anic Arabic dictionary lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/c7552e261c6b489b4b29d8d7283d44be4292b14c
+- Al-Fatihah commentary lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/fd96029f1a54c75014c7267cfed63b59e0142c0f
 
 ## Not yet verified
 
