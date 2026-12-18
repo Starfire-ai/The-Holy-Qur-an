@@ -6,7 +6,8 @@
 - Home daily verse, Surah/Juz browsing, continuous PDF reading, pinch zoom and saved reading position.
 - Five-tab navigation: Home, Qur’an, Recitation, Learning and Library.
 - Expanded Learning categories: Arabic Language, Qur’an Reading, History, Qur’an Study and Understanding, Hadith and Sunnah, Daily Islamic Practice.
-- Source-attributed offline orientation guides, including an 18-lesson Arabic reading sequence.
+- Learning catalogue contains 46 lesson entries across the six Learning categories. Nineteen new source-attributed study guides have been added from inspected Alislam publications, alongside the existing 18-lesson Arabic reading sequence.
+- New source lessons are wired into the Learning category lists and open through the existing topic-detail screen.
 - Local recording and manual review for Qur’an reading assessment.
 - Recitation streaming: Feroz Alam and Aiman Almaliki through official Al Islam Audio SoundCloud playlists; Qari Muhammad Ashiq through Alislam-hosted MP3 files. Qari catalogue has 558 entries and contains URLs/titles only.
 - `INTERNET` permission is present for the Recitation feature only. The old companion-audio provider/module is retired and no longer included in the app build.
@@ -15,6 +16,8 @@
 - Automatic live recitation error detection and red word highlighting.
 - Interactive offline prayer-time, Qibla and Hijri calculators; current entries are study guides.
 - Full offline text of additional Hadith, Tafsir and history books. References and short study guides are present; full text requires source verification and rights review.
+- Complete page-by-page extraction of the 13 learning PDFs. The Message of the Holy Qur’an and Five-Volume Commentary Volumes 4 and 5 have not yet been inspected in the current extraction pass.
+- A new release build after the latest learning-catalogue changes. The previous 1.6.0 APK predates these additions.
 - Physical-device playback and UI testing. Build success is not equivalent to device testing.
 
 ## Network and privacy
