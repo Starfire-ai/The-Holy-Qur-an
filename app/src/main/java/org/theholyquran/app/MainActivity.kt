@@ -312,7 +312,7 @@ class MainActivity:ComponentActivity(){
  else when(title){
  "App Language"->{Text("Choose the app language");listOf("English","Asante Twi").forEach{Row(verticalAlignment=Alignment.CenterVertically){RadioButton(selected=language==it,onClick={setLanguage(it)});Text(it)}}}
  "Privacy and Security"->Text("Internet access is used only for Qur’an recitation streaming. Qur’an editions, learning content, notes, reading position and assessment recordings remain on this device. No accounts, analytics or telemetry are included; personal study data is not uploaded.")
- "About"->Text("THE HOLY QUR’AN\nOffline Qur’an reading edition.")
+ "About"->Text("THE HOLY QUR’AN\nQur’an editions and learning content are stored on this device. Recitation audio streams when an internet connection is available.")
  "Appearance"->Text("Royal blue theme is active.")
  "Quran Display"->Text("The selected edition is displayed from the included offline PDF.")
  "Recitation Settings"->Text("Recitation audio is streamed from the selected Alislam sources. An internet connection is required for streaming; Qur’an text and study content remain available offline.")
