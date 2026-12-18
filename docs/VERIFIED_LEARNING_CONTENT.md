@@ -118,6 +118,55 @@ The Al-e-‘Imran lesson paraphrases the commentary’s explanation and identifi
 
 The title page and contents were inspected. Volume 3 covers Surahs Yunus through Al-Kahf. Its foreword and preface explain the commentary’s source hierarchy and annotation method. No separate Volume 3 verse lesson has been added yet; this source remains only partially inspected.
 
+## Verified source G: Ta‘lim-ul-Qur’an
+
+- Author: Dr. Karimullah Zirvi.
+- Publisher: Alislam Digital Library.
+- Official source: https://new.alislam.org/library/books/talim-ul-quran
+- Length: 278 pages.
+
+### Inspected sections and app lesson mapping
+
+| Section | Page | App lesson | Content basis |
+|---|---:|---|---|
+| Basic letters of the root of a word | 132 | Arabic Roots: The Three Radical Letters | The fa’, ‘ain and lam positions of a three-letter root, illustrated with the fa‘ala pattern and naṣara. |
+| Present/future verb forms and pronouns | 150 | Arabic Verb Forms and Pronouns | A worked example of how the present/future form changes with pronouns and how the ending changes. |
+| Prepositions fī, min and ‘alā | 157 | Arabic Prepositions and the Genitive Case | Contextual meanings and the genitive effect of fī on a following noun. |
+
+These lessons are narrowly scoped to the actual examples on the cited pages; they are not a complete treatment of Arabic morphology or syntax.
+
+## Verified source H: Qā‘idah Yassarnal-Qur’an, English instructions
+
+- Original author: Hazrat Pir Manzoor Muhammad.
+- English instructions: Alislam Digital Library edition.
+- Official source: https://new.alislam.org/library/books/qaidah-yassarnal-quran
+- Length: 112 pages; 40 lessons and exercises.
+
+### Inspected sections and app lesson mapping
+
+| Section | Printed page | App lesson | Content basis |
+|---|---:|---|---|
+| Introduction | 5 | Source context for Qā‘idah Yassarnal-Qur’an | The Qa‘idah’s purpose, 40-lesson sequence and teacher-guided design. |
+| Arabic alphabet and phonetic sounds | 6 | Source context for Arabic letter learning | Alphabet recognition and phonetic sound table. |
+| Lesson 12: tanwin | 41 | Tanwin: The Three Double-Vowel Marks | The three double-vowel marks and their n-sound. |
+| Silent-letter examples | 45 | Recognising Silent Letters in Qur’anic Words | Selected cases involving alif, waw and ya, including the warning that not every apparently unpronounced alif is silent. |
+
+The Qa‘idah explicitly describes its lesson notes as a teacher’s guide and recommends initial help from a teacher. The app should not imply that written notes alone replace instruction in recitation.
+
+## Verified source I: Qaida Tartil-ul-Qur’an
+
+- Publisher: Alislam Digital Library.
+- Official source: https://new.alislam.org/library/books/qaida-tartil-ul-quran
+- Length: 128 pages.
+
+### Inspected section and app lesson mapping
+
+| Section | Printed page | App lesson | Content basis |
+|---|---:|---|---|
+| Introduction | 2 | Qur’anic Recitation Through Arabic Syllables | The Qaida’s stated aim of teaching fluent recitation through correctly formed Arabic syllables and accent, with English instructions for learners. |
+
+Only the introduction was inspected for this lesson. The book’s later exercises and detailed articulation rules have not been extracted in this pass.
+
 ## Current verified integration
 
 The app's `LearningCatalog.kt` now contains eight source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
@@ -128,11 +177,13 @@ Latest commits:
 - Al-Fatihah commentary lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/fd96029f1a54c75014c7267cfed63b59e0142c0f
 - Surah-summary and Nurul-Qur’an lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/b333f1443cac469267e56cab982888a3aa158a35
 - Commentary method and Al-e-‘Imran lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/a1881e0911499b82a96d5d9a78e78b77f8a44428
+- Arabic grammar and Qaida lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/a163118aca10b5063b45fd00d10d19f98747c2e0
 
 ## Not yet verified
 
-- Full page-by-page extraction of either book.
-- The remaining 11 learning PDFs in the source register.
+- Full page-by-page extraction of all 13 learning PDFs.
+- The Message of the Holy Qur’an and Five-Volume Commentary Volumes 4 and 5 have not yet been inspected in this pass.
+- Volumes 1–3 and the other listed books are only partially inspected; their complete page ranges have not been audited.
 - The previously reported 550 pages of partial extraction; those counts have not been independently audited.
 - Automatic live recitation error detection and red word highlighting.
 - A release build or physical-device test after these latest lesson changes.
