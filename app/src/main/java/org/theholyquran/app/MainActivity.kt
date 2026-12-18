@@ -524,6 +524,13 @@ private data class StreamingTrack(val title:String,val url:String)
  var path by remember{mutableStateOf(prefs.getString("assessment_last_file",null))}
  var notes by remember{mutableStateOf(prefs.getString("assessment_notes","")?: "")}
  var error by remember{mutableStateOf<String?>(null)}
+ val reviewCriteria=listOf(
+  "Recognise Arabic letters and their sounds" to "Qā‘idah Yassarnal-Qur’an, p. 6",
+  "Read tanwin marks with their n-sound" to "Qā‘idah Yassarnal-Qur’an, p. 41",
+  "Observe the silent-letter examples" to "Qā‘idah Yassarnal-Qur’an, p. 45",
+  "Maintain correct Arabic syllables and accent" to "Qaida Tartil-ul-Qur’an, p. 2"
+ )
+ var reviewChecks by remember{mutableStateOf(reviewCriteria.indices.map{prefs.getBoolean("assessment_check_$it",false)})}
  val begin:()->Unit={
   val file=File(ctx.filesDir,"quran_recitation_"+System.currentTimeMillis()+".m4a")
   val r=if(Build.VERSION.SDK_INT>=31)MediaRecorder(ctx) else MediaRecorder()
@@ -532,7 +539,7 @@ private data class StreamingTrack(val title:String,val url:String)
    r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
    r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
    r.setOutputFile(file.absolutePath)
-   r.prepare();r.start();recorder=r;path=file.absolutePath;recording=true;error=null
+   r.prepare();r.start();recorder=r;path=file.absolutePath;recording=true;error=null;reviewChecks=List(reviewCriteria.size){false};prefs.edit().apply{reviewCriteria.indices.forEach{putBoolean("assessment_check_$it",false)}}.apply()
   }catch(e:Exception){r.release();error=e.message?: "Recording could not start."}
  }
  val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(granted)begin() else error="Microphone permission is needed to record a recitation."}
@@ -547,8 +554,22 @@ private data class StreamingTrack(val title:String,val url:String)
    }
    if(recording)Text("Recording in progress",color=Color(0xFF9D2424),fontWeight=FontWeight.SemiBold)
    if(path!=null)Text("A local recording is saved for review.",fontSize=12.sp,color=Color.Gray)
+   Text("Manual review checklist",fontWeight=FontWeight.SemiBold,color=navy,fontSize=14.sp)
+   Text("Use these source-based checks while replaying your recording. Mark an item only after you have reviewed it.",fontSize=12.sp,color=Color.Gray)
+   reviewCriteria.forEachIndexed{index,item->
+    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+     Checkbox(checked=reviewChecks[index],onCheckedChange={checked->
+      reviewChecks=reviewChecks.toMutableList().also{it[index]=checked}
+      prefs.edit().putBoolean("assessment_check_$index",checked).apply()
+     },colors=CheckboxDefaults.colors(checkedColor=navy))
+     Column(Modifier.weight(1f)){
+      Text(item.first,fontSize=13.sp,color=Color(0xFF202633))
+      Text(item.second,fontSize=10.sp,color=Color.Gray)
+     }
+    }
+   }
    OutlinedTextField(value=notes,onValueChange={notes=it;prefs.edit().putString("assessment_notes",it).apply()},modifier=Modifier.fillMaxWidth(),label={Text("Review notes")},placeholder={Text("Write corrections or feedback after listening…")},minLines=2)
-   Text("Automatic live mistake detection and red word-highlighting are not yet available offline. Review the recording manually or with a teacher; no score or correction is generated.",fontSize=12.sp,color=Color(0xFF9D2424))
+   Text("Automatic live mistake detection and red word-highlighting are not yet available offline. This checklist supports manual review only; it does not detect errors or assign a score. Ask a qualified teacher to confirm articulation and Tajweed.",fontSize=12.sp,color=Color(0xFF9D2424))
    if(error!=null)Text(error!!,fontSize=12.sp,color=MaterialTheme.colorScheme.error)
   }
  }
