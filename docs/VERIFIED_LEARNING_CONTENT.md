@@ -95,6 +95,29 @@ The work is an overview of each Surah’s themes and historical context. It is s
 
 The publisher’s note distinguishes the author’s words, translator-added clarifications in square brackets, and publisher footnotes. That distinction must be preserved in any future content derived from this work.
 
+## Verified source F: Five Volume Commentary, Volumes 2 and 3
+
+- Authoring basis: commentary of Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (Khalifatul Masih II), with editorial compilation as described in each publisher’s note.
+- Publisher: Islam International Publications Limited.
+- Edition inspected: 2018.
+- Official sources:
+  - Volume 2: https://files.alislam.cloud/pdf/Five-Volume-Commentary-Vol-2.pdf
+  - Volume 3: https://files.alislam.cloud/pdf/Five-Volume-Commentary-Vol-3.pdf
+- Source-register page counts: Volume 2, 782 pages; Volume 3, 729 pages.
+
+### Volume 2 inspected sections and app lesson mapping
+
+| Book section | Printed page range | App lesson | Content basis |
+|---|---:|---|---|
+| Preface: method of annotation | i–k | How the Five Volume Commentary Explains a Verse | Important words and roots, Qur’anic cross-references, contextual meaning, and explanatory notes using Qur’an, Hadith, lexicons and historical evidence. The preface also explains that italicized explanatory words are not present in the Arabic text. |
+| Al-e-‘Imran 3:134–136 | 559–561 | Al-e-‘Imran 3:134–136 — Restraining Anger and Repentance | The commentary describes restraining anger, pardoning an offender and then doing good; it also explains remembrance of God, seeking forgiveness and not knowingly persisting in wrongdoing. |
+
+The Al-e-‘Imran lesson paraphrases the commentary’s explanation and identifies it as commentary, not the Qur’anic translation itself.
+
+### Volume 3 inspected sections
+
+The title page and contents were inspected. Volume 3 covers Surahs Yunus through Al-Kahf. Its foreword and preface explain the commentary’s source hierarchy and annotation method. No separate Volume 3 verse lesson has been added yet; this source remains only partially inspected.
+
 ## Current verified integration
 
 The app's `LearningCatalog.kt` now contains eight source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
@@ -104,6 +127,7 @@ Latest commits:
 - Qur’anic Arabic dictionary lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/c7552e261c6b489b4b29d8d7283d44be4292b14c
 - Al-Fatihah commentary lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/fd96029f1a54c75014c7267cfed63b59e0142c0f
 - Surah-summary and Nurul-Qur’an lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/b333f1443cac469267e56cab982888a3aa158a35
+- Commentary method and Al-e-‘Imran lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/a1881e0911499b82a96d5d9a78e78b77f8a44428
 
 ## Not yet verified
 
