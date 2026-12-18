@@ -196,15 +196,15 @@ The work is a topical reference/index. Its excerpts are a finding aid; users mus
 
 | Book section | Printed page range | App lesson | Content basis |
 |---|---:|---|---|
-| Volume 4 title/contents | Front matter | No new verse lesson | Confirms that Volume 4 covers Surah Maryam (19) through Surah Al-Jathiyah (45). |
+| Volume 4, Surah Maryam 19:1 | PDF p. 10; commentary note 2147 | Surah Maryam: The Opening Letters and Its Theme | The commentary’s interpretation of Kaf Ha Ya ‘Ain Sad as meaningful abbreviations linked to Divine attributes and the chapter’s subject. The chapter’s theme is described by the commentary in relation to Christian doctrines of salvation and atonement. |
 | Volume 5 title/contents | Front matter | No new verse lesson | Confirms that Volume 5 covers Surah Al-Ahqaf (46) through Surah An-Nas (114). |
 | Volume 5, Subject Index | 612–633 | Tracing Qur’anic Themes with the Commentary Index | The index gives topic headings, volume numbers, Qur’anic chapter and verse references, and commentary page numbers. Its Abraham entries demonstrate cross-volume navigation. |
 
-Only the title, contents and selected index pages of Volumes 4 and 5 were inspected in this pass. No claim is made that their full commentary text has been extracted.
+Volume 4’s opening commentary note for Surah Maryam and selected front matter were inspected; Volume 5’s selected subject-index pages were inspected. No claim is made that either volume’s full commentary text has been extracted.
 
 ## Current verified integration
 
-The app's `LearningCatalog.kt` now contains twenty-one source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
+The app's `LearningCatalog.kt` now contains twenty-two source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
 
 Latest commits:
 - Source-derived Qur’an study lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/d50c587b29b51774079ccfe019b4b61e226d9f0f
@@ -214,6 +214,7 @@ Latest commits:
 - Commentary method and Al-e-‘Imran lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/a1881e0911499b82a96d5d9a78e78b77f8a44428
 - Arabic grammar and Qaida lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/a163118aca10b5063b45fd00d10d19f98747c2e0
 - Message of the Holy Qur’an and commentary-index lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/d3102731ba8658ba8816bf56bdd43e58441dd279
+- Surah Maryam commentary lesson: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/7856fb51aac5c68655ee73c35bf68adb64727c96
 
 ## Not yet verified
 
