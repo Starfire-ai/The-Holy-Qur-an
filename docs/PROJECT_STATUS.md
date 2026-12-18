@@ -18,7 +18,7 @@
 - Full offline text of additional Hadith, Tafsir and history books. References and short study guides are present; full text requires source verification and rights review.
 - Complete page-by-page extraction of the 13 learning PDFs. The Message of the Holy Qur’an has been inspected selectively. Volumes 4 and 5 have only had their title/contents and selected index pages inspected; full commentary extraction remains outstanding.
 - Version 1.7.0 release APK built successfully after the manual-review checklist was added (versionCode 27), signed with the same certificate as the previous release and verified. Build manifest: `docs/BUILD_MANIFEST_v1.7.0.md`.
-- GitHub Actions Android build-validation run #17 completed successfully for the 1.7.0 source commit. This CI build validates compilation; the signed release build and PDF asset inspection were performed in the project build workspace.
+- GitHub Actions Android build-validation run #20 completed successfully for the source commit that includes the manual recitation-review checklist. This CI build validates compilation; the signed release build and PDF asset inspection were performed in the project build workspace.
 - Physical-device installation, playback and UI testing. No Android device was connected during build verification.
 
 ## Network and privacy
