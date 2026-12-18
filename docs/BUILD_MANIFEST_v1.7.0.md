@@ -28,7 +28,7 @@ The release includes a locally saved manual review checklist based on the verifi
 
 ## Build and test status
 
-- GitHub Actions Android build-validation run #17 for commit `183cd0b586be090a76dafa35717b7cf277116e65`: success.
+- GitHub Actions Android build-validation run #20 for commit `045dde4e2ea026dc0ad50693746b9681da5479ac` (including the manual recitation-review checklist): success.
 - Local signed release build after the 1.7.0 version bump: success.
 - APK signature verification: success.
 - Package/version and required asset inspection: success.
