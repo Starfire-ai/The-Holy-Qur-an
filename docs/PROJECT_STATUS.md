@@ -6,7 +6,7 @@
 - Home daily verse, Surah/Juz browsing, continuous PDF reading, pinch zoom and saved reading position.
 - Five-tab navigation: Home, Qur’an, Recitation, Learning and Library.
 - Expanded Learning categories: Arabic Language, Qur’an Reading, History, Qur’an Study and Understanding, Hadith and Sunnah, Daily Islamic Practice.
-- Learning catalogue contains 48 lesson entries across the six Learning categories. Twenty-one new source-attributed study guides have been added from inspected Alislam publications, alongside the existing 18-lesson Arabic reading sequence.
+- Learning catalogue contains 49 lesson entries across the six Learning categories. Twenty-two new source-attributed study guides have been added from inspected Alislam publications, alongside the existing 18-lesson Arabic reading sequence.
 - New source lessons are wired into the Learning category lists and open through the existing topic-detail screen.
 - Local recording and manual review for Qur’an reading assessment.
 - Recitation streaming: Feroz Alam and Aiman Almaliki through official Al Islam Audio SoundCloud playlists; Qari Muhammad Ashiq through Alislam-hosted MP3 files. Qari catalogue has 558 entries and contains URLs/titles only.
