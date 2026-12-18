@@ -7,7 +7,7 @@
 - Build result: `BUILD SUCCESSFUL`
 - APK path in build workspace: `app/build/outputs/apk/release/app-release.apk`
 - APK size: 70,675,816 bytes
-- APK SHA-256: `2ed738e8f315e2f6ee5d32f4439a26ab46a4b005f9953635f744cf3e9cf0b70d`
+- APK SHA-256: `2f57d94e0bb37c50ab4d2adb6b1e86ba9f01efba269be3a46ac906f626c9eacf`
 - APK signing: verified with APK Signature Scheme v2; one signer.
 - Signing certificate SHA-256: `a65a849968e2dd66c7a88641ed26629bf6bd6cdc550458e439a05a71c762d710`
 - Signing certificate matches the certificate on the previous release APK found in the project workspace.
@@ -21,6 +21,10 @@
 | `Holy-Quran-Asante-Twi.pdf` | 32,204,743 |
 
 The three asset sizes match the project source register. The APK also includes the 67,357-byte Qari track catalogue. Recitation MP3 files are not bundled; approved recitations stream from the selected Alislam sources.
+
+## Manual recitation review checklist
+
+The release includes a locally saved manual review checklist based on the verified Qa‘idah material: letter sounds (p. 6), tanwin (p. 41), silent-letter examples (p. 45), and correct Arabic syllables/accent (Qaida Tartil-ul-Qur’an, p. 2). The checklist is not an automatic recitation scorer; live error detection and red word highlighting remain unimplemented.
 
 ## Build and test status
 
