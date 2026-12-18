@@ -1,4 +1,4 @@
-# Project status — 1.7.0 development build
+# Project status — 1.7.0 release candidate
 
 ## Implemented
 - Native Android Kotlin/Compose application, package `org.theholyquran.app`.
@@ -17,9 +17,9 @@
 - Interactive offline prayer-time, Qibla and Hijri calculators; current entries are study guides.
 - Full offline text of additional Hadith, Tafsir and history books. References and short study guides are present; full text requires source verification and rights review.
 - Complete page-by-page extraction of the 13 learning PDFs. The Message of the Holy Qur’an has been inspected selectively. Volumes 4 and 5 have only had their title/contents and selected index pages inspected; full commentary extraction remains outstanding.
-- The 1.7.0 release build after the version bump to versionCode 27. The previous 1.6.0 APK predates these additions.
-- GitHub Actions debug-build validation is configured. Its first attempt stopped at Android SDK setup because the runner requested the obsolete `tools` package; the workflow now explicitly requests platform-tools, Android 35 and build-tools 35.0.0. A fresh run is pending.
-- Physical-device playback and UI testing. Build success is not equivalent to device testing.
+- Version 1.7.0 release APK built successfully (versionCode 27), signed with the same certificate as the previous release and verified. Build manifest: `docs/BUILD_MANIFEST_v1.7.0.md`.
+- GitHub Actions Android build-validation run #17 completed successfully for the 1.7.0 source commit. This CI build validates compilation; the signed release build and PDF asset inspection were performed in the project build workspace.
+- Physical-device installation, playback and UI testing. No Android device was connected during build verification.
 
 ## Network and privacy
 All Qur’an editions, study guides, notes, reading position, settings and recordings remain local. No accounts, telemetry, analytics, cloud database or backup service is included. Recitation streaming makes normal audio requests to Alislam and SoundCloud; local user data is not transmitted.
