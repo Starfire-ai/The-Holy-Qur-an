@@ -169,7 +169,7 @@ Only the introduction was inspected for this lesson. The book’s later exercise
 
 ## Current verified integration
 
-The app's `LearningCatalog.kt` now contains eight source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
+The app's `LearningCatalog.kt` now contains nineteen source-attributed lessons derived from the inspected sections above. These lessons are short paraphrased study guides with named authors and page references. They do not reproduce substantial copyrighted passages.
 
 Latest commits:
 - Source-derived Qur’an study lessons: https://github.com/Starfire-ai/The-Holy-Qur-an/commit/d50c587b29b51774079ccfe019b4b61e226d9f0f
